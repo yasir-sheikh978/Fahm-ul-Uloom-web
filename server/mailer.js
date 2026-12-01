@@ -102,6 +102,81 @@ export async function sendRegistrationEmails({
   });
 }
 
+const escapeHtml = (value) =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+// Online Quran Classes enrollment: details to the admin, plus an auto-reply
+// to the student when they gave an email address.
+export async function sendEnrollmentEmails(e) {
+  const transporter = getTransporter();
+  const row = (label, value) => `
+              <tr>
+                <td style="padding: 8px; border-bottom: 1px solid #f0f0f0; color: #555; width: 40%;"><strong>${label}:</strong></td>
+                <td style="padding: 8px; border-bottom: 1px solid #f0f0f0;">${escapeHtml(value) || "-"}</td>
+              </tr>`;
+
+  await transporter.sendMail({
+    from: `"Fahm-ul-Uloom" <${process.env.EMAIL_USER}>`,
+    to: process.env.EMAIL_USER,
+    replyTo: e.email || undefined,
+    subject: `New Online Class Enrollment — ${e.fullName} (${e.course})`,
+    html: `
+      <div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px; line-height: 1.6;">
+        <div style="max-width: 600px; margin: auto; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px;">
+          <div style="background-color: #0f1f45; color: #ffffff; padding: 15px 20px; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+            <h2 style="margin: 0; font-size: 20px;">New Online Class Enrollment</h2>
+          </div>
+          <div style="padding: 20px; color: #333;">
+            <table style="width: 100%; border-collapse: collapse;">
+              ${row("Name", e.fullName)}
+              ${row("WhatsApp", e.whatsapp)}
+              ${row("Email", e.email)}
+              ${row("Country / City", [e.country, e.city].filter(Boolean).join(", "))}
+              ${row("Student", e.studentType)}
+              ${row("Teacher Preference", e.teacherPreference)}
+              ${row("Course", e.course)}
+              ${row("Free Trial Class", e.freeTrial ? "Yes" : "No")}
+              ${row("Preferred Days", e.preferredDays)}
+              ${row("Preferred Time", e.preferredTime)}
+              ${row("Notes", e.notes)}
+            </table>
+          </div>
+        </div>
+      </div>`,
+  });
+
+  if (!e.email) return;
+
+  await transporter.sendMail({
+    from: `"Fahm-ul-Uloom" <${process.env.EMAIL_USER}>`,
+    to: e.email,
+    subject: "Your enrollment at Fahmul Uloom Academy",
+    html: `
+      <div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px; line-height: 1.6;">
+        <div style="max-width: 600px; margin: auto; background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px;">
+          <div style="background-color: #0f1f45; color: #ffffff; padding: 15px 20px; border-top-left-radius: 8px; border-top-right-radius: 8px; text-align: center;">
+            <h2 style="margin: 0; font-size: 20px;">السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</h2>
+            <p style="margin: 5px 0;">Fahmul Uloom Academy</p>
+          </div>
+          <div style="padding: 20px; color: #333;">
+            <p>Dear ${escapeHtml(e.fullName)},</p>
+            <p>JazakAllah for enrolling in <strong>${escapeHtml(e.course)}</strong>. We have received your details.</p>
+            <p>Our team will contact you on WhatsApp (${escapeHtml(e.whatsapp)}) soon${
+              e.freeTrial ? " to schedule your <strong>free trial class</strong>" : ""
+            }.</p>
+            <p>For any questions, reach us at:</p>
+            <p style="font-size: 16px; font-weight: bold; color: #0f1f45;">+92 300 9214180 &nbsp;|&nbsp; +92 316 2331355</p>
+            <p>Best regards,<br/>Fahmul Uloom Academy</p>
+          </div>
+        </div>
+      </div>`,
+  });
+}
+
 // Notifies the admin when someone fills the "Donate Now" form, so they can
 // follow up — no payment gateway is wired up, donors transfer manually via
 // Easypaisa/Bank (shown on the donation page).

@@ -1,0 +1,5 @@
+# Never upload local secrets — production values live in Vercel env vars
+.env
+.env.*
+!.env.example
+node_modules

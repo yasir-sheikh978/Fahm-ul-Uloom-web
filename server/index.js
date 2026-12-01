@@ -5,6 +5,7 @@ import { connectDB } from "./db.js";
 import authRoutes from "./routes/auth.js";
 import studentRoutes from "./routes/students.js";
 import meetingRoutes from "./routes/meetings.js";
+import enrollmentRoutes from "./routes/enrollments.js";
 import { sendRegistrationEmails, sendDonationIntentEmail } from "./mailer.js";
 
 const app = express();
@@ -65,6 +66,7 @@ app.post("/api/donations/intent", async (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/meetings", meetingRoutes);
+app.use("/api/enrollments", enrollmentRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`API listening on port ${PORT}`));

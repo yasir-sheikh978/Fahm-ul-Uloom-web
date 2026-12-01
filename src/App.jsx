@@ -59,6 +59,7 @@ const About = React.lazy(() => import('./routes/About'));
 const Teachers = React.lazy(() => import('./Meetteam-Component/Teachers'));
 const Registration = React.lazy(() => import('./routes/registration'));
 const FeeRegistration = React.lazy(() => import('./routes/FeeRegistration'));
+const Enroll = React.lazy(() => import('./routes/Enroll'));
 const AdminLogin = React.lazy(() => import('./routes/AdminLogin'));
 const MeetingManagement = React.lazy(() => import('./routes/MeetingManagement'));
 
@@ -77,6 +78,7 @@ export default function App() {
     { path: "/teachers", element: (<Suspense fallback={<Loader />}><Teachers /></Suspense>) },
     { path: "/registration", element: (<Suspense fallback={<Loader />}><Registration /></Suspense>) },
     { path: "/feeregistration", element: (<Suspense fallback={<Loader />}><FeeRegistration /></Suspense>) },
+    { path: "/enroll", element: (<Suspense fallback={<Loader />}><Enroll /></Suspense>) },
     { path: "/admin-login", element: (<Suspense fallback={<Loader />}><AdminLogin /></Suspense>) },
     { path: "/meeting-management", element: (<Suspense fallback={<Loader />}><ProtectedRoute><MeetingManagement /></ProtectedRoute></Suspense>) },
   ]);
