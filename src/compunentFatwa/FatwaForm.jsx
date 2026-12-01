@@ -101,10 +101,10 @@ const CustomForm = () => {
   };
 
   return (
-    <div className="bg-gray-200 pb-12 px-4">
+    <div className="bg-cream pb-12 px-4">
     <div className="w-full sm:w-[70vw] md:w-[550px] mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
       <div className="bg-blue-950 px-6 py-5">
-        <h2 className="text-2xl font-bold text-white">Ask Your Question</h2>
+        <h2 className="font-display text-3xl font-medium text-white">Ask Your Question</h2>
         <p className="text-blue-200 text-sm mt-1">
           We'll get back to you within 10 days, in sha Allah.
         </p>

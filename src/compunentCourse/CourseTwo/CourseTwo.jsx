@@ -84,9 +84,9 @@ export default function Course() {
   const isUrdu = eng === "hidden";
 
   return (
-    <div id="long-courses" className="bg-gray-200 py-4 scroll-mt-24">
+    <div id="long-courses" className="bg-cream py-4 scroll-mt-24">
       <div className="text-center py-10 px-4">
-        <h1 className="text-2xl md:text-4xl font-serif text-blue-700">
+        <h1 className="section-title">
           Long Courses
         </h1>
         <p className="text-gray-600 max-w-xl mx-auto mt-2">

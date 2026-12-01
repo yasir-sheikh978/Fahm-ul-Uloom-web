@@ -5,6 +5,7 @@ import Navbar from "../compunentIndex/Navbar";
 import Nab from "../compunentIndex/nabs";
 import Whatsapp from "../compunentIndex/Whatsapp";
 import Footer from "../compunentIndex/Footer";
+import PageHero from "../compunentIndex/PageHero";
 import daniyalPic from "../assets/logo/daniyal.jpeg";
 import touseefPic from "../assets/logo/Allamatouseef.png";
 import yasirPic from "../assets/logo/Allamayasir.png";
@@ -100,16 +101,14 @@ export default function Teachers() {
       <Whatsapp />
       <Nab />
 
-      <div className="bg-gray-200 py-16 px-4">
+      <PageHero
+        eyebrow="Our Team"
+        title="Our Teachers"
+        subtitle="Meet the qualified teachers of Fahm-ul-Uloom, dedicated to teaching the Quran, Hadees, Fiqh and Islamic sciences with sincerity and knowledge."
+        crumbs={[{ label: "Our Teachers" }]}
+      />
+      <div className="bg-cream py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-center text-2xl md:text-4xl font-serif text-blue-700 mb-4">
-            Our Teachers
-          </h1>
-          <p className="text-center text-gray-600 max-w-2xl mx-auto mb-12">
-            Meet the qualified teachers of Fahm-ul-Uloom, dedicated to
-            teaching the Quran, Hadees, Fiqh and Islamic sciences with
-            sincerity and knowledge.
-          </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {TEACHERS.map((teacher) => (

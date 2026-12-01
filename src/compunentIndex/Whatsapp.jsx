@@ -1,25 +1,26 @@
 import React from "react";
-import pic from "../assets/WhatsApp.svg.png";
+import { FaWhatsapp } from "react-icons/fa6";
 
+const WHATSAPP_URL = `https://wa.me/923009214180?text=${encodeURIComponent(
+  "Hello, I would like to know more about your services."
+)}`;
+
+// Floating WhatsApp button (bottom-right on every page)
 export default function Whatsapp() {
-  function navigateToWhatsApp() {
-    const phoneNumber = "923009214180"; // WhatsApp number in international format
-    const message = "Hello, I would like to know more about your services."; // Default message
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappURL, "_blank");
-  }
-
   return (
-    <div className="w-[100%] h-20 px-4 flex justify-end fixed bottom-0 z-40" >
-      {/* Chat Box */}
-      <div className="absolute bottom-20 right-4 bg-green-100 border border-green-500 rounded-lg p-2 shadow-lg">
-        <p className="text-gray-800 font-medium">How can I help you?</p>
-      </div>
-
-      {/* WhatsApp Icon */}
-      <div className="cursor-pointer" onClick={navigateToWhatsApp}>
-        <img src={pic} alt="whatsapp" className="h-16 sm:h-20" />
-      </div>
-    </div>
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with us on WhatsApp"
+      className="group fixed bottom-5 right-5 z-40 flex items-center gap-3"
+    >
+      <span className="hidden sm:block rounded-full bg-white text-navy text-sm font-semibold px-4 py-2 shadow-soft opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition">
+        How can we help you?
+      </span>
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 ring-4 ring-[#25D366]/20 transition group-hover:scale-105">
+        <FaWhatsapp className="text-3xl" />
+      </span>
+    </a>
   );
 }

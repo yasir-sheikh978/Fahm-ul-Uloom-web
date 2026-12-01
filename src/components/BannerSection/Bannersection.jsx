@@ -10,7 +10,7 @@ const Bannersection = () => {
         });
       }
     return (
-        <div className='bg-gray-200 py-10'>
+        <div className='bg-cream py-10'>
             <div className='container md:h-[500px] flex items-center justify-center py-10'>
                 <div className='grid grid-cols-1 items-center gap-4 sm:grid-cols-2 '>
                     {/* image container */}

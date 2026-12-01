@@ -1,180 +1,116 @@
 import React from "react";
-import "../routes/Index"; // Import Tailwind CSS first
-import "../App.css";
+import { Link } from "react-router-dom";
+import { FaWhatsapp, FaEnvelope, FaPhone, FaLocationDot } from "react-icons/fa6";
 import logoTwo from "../assets/logo/logoTwo.png";
-import { useNavigate } from "react-router-dom";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaYoutube,
-  FaWhatsapp,
-  FaEnvelope,
-  FaPhone,
-  FaLocationDot,
-} from "react-icons/fa6";
+
+const WHATSAPP_URL = `https://wa.me/923009214180?text=${encodeURIComponent(
+  "Hello, I would like to know more about your services."
+)}`;
+
+const COLUMNS = [
+  {
+    title: "Courses",
+    links: [
+      { label: "Short Courses", to: "/courseone" },
+      { label: "Long Courses (Alim)", to: "/coursetwo" },
+      { label: "Fee Structure", to: "/courseone" },
+      { label: "Free Trial Class", to: "/enroll" },
+    ],
+  },
+  {
+    title: "Academy",
+    links: [
+      { label: "About Us", to: "/about" },
+      { label: "Our Teachers", to: "/teachers" },
+      { label: "Ask Mufti", to: "/fatwa" },
+      { label: "Donation", to: "/donation" },
+      { label: "Contact", to: "/contact" },
+    ],
+  },
+];
 
 export default function Footer() {
-  function navigateToWhatsApp() {
-    const phoneNumber = "923009214180"; // WhatsApp number in international format
-    const message = "Hello, I would like to know more about your services."; // Default message
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappURL, "_blank");
-  }
-
-  const Navigate = useNavigate();
-
-  const Home = () => Navigate("/");
-  const Short = () => Navigate("/courseone");
-  const Long = () => Navigate("/coursetwo");
-  const Donation = () => Navigate("/donation");
-  const Contact = () => Navigate("/contact");
-  const Mufti = () => Navigate("/fatwa");
-  const AboutUs = () => Navigate("/about");
-  const ItTeam = () => Navigate("/it");
-
-  const socialLinks = [
-    { icon: FaFacebookF, label: "Facebook", href: "#" },
-    { icon: FaInstagram, label: "Instagram", href: "#" },
-    { icon: FaYoutube, label: "YouTube", href: "#" },
-    { icon: FaWhatsapp, label: "WhatsApp", onClick: navigateToWhatsApp },
-  ];
-
-  const quickLinks = [
-    { label: "Home", onClick: Home },
-    { label: "About Us", onClick: AboutUs },
-    { label: "Short Courses", onClick: Short },
-    { label: "Long Courses", onClick: Long },
-    { label: "Donation", onClick: Donation },
-    { label: "Contact", onClick: Contact },
-  ];
-
-  const helpLinks = [
-    { label: "Ask Mufti", onClick: Mufti },
-    { label: "IT Team", onClick: ItTeam },
-  ];
-
   return (
-    <footer className="bg-blue-950">
-      <div className="px-6 md:px-10 lg:px-16 py-5 sm:py-6 lg:py-8 w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-y-4 gap-x-8">
+    <footer className="relative overflow-hidden bg-navy-950 text-white">
+      <div className="absolute inset-0 pattern-stars opacity-50" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
-          <div className="min-w-0 sm:col-span-2 md:col-span-4 lg:col-span-2 lg:pr-8">
-            <div className="flex flex-col items-center md:items-start text-center md:text-left">
-              <img className="w-24 sm:w-28" src={logoTwo} alt="Fahm-ul-Uloom" />
-              <p className="text-sm text-blue-200 mt-1 max-w-xs">
-                Education at Your Doorstep — bringing authentic Quranic and
-                Islamic education to homes around the world.
-              </p>
+          <div className="lg:col-span-4">
+            <img className="h-10 w-auto brightness-0 invert" src={logoTwo} alt="Fahm-ul-Uloom" />
+            <p className="mt-4 text-white/60 leading-relaxed max-w-sm">
+              Education at your doorstep — bringing authentic Quranic and Islamic education to
+              homes around the world.
+            </p>
+            <div className="mt-6 flex gap-3">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-gold hover:text-navy transition"
+              >
+                <FaWhatsapp />
+              </a>
+              <a
+                href="mailto:fahmululoom@gmail.com"
+                aria-label="Email"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-gold hover:text-navy transition"
+              >
+                <FaEnvelope />
+              </a>
             </div>
-
-            <ul className="flex items-center justify-center md:justify-start gap-3 mt-2">
-              {socialLinks.map(({ icon: Icon, label, href, onClick }) => (
-                <li key={label}>
-                  {onClick ? (
-                    <button
-                      onClick={onClick}
-                      aria-label={label}
-                      className="flex items-center justify-center text-white transition-all duration-200 bg-white/10 rounded-full w-9 h-9 hover:bg-white hover:text-blue-950"
-                    >
-                      <Icon className="w-4 h-4" />
-                    </button>
-                  ) : (
-                    <a
-                      href={href}
-                      aria-label={label}
-                      className="flex items-center justify-center text-white transition-all duration-200 bg-white/10 rounded-full w-9 h-9 hover:bg-white hover:text-blue-950"
-                    >
-                      <Icon className="w-4 h-4" />
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* Quick Links */}
-          <div className="min-w-0">
-            <p className="text-xs font-bold tracking-widest text-blue-300 uppercase">
-              Quick Links
-            </p>
-            <ul className="mt-2 space-y-1">
-              {quickLinks.map(({ label, onClick }) => (
-                <li key={label}>
-                  <button
-                    onClick={onClick}
-                    className="text-sm text-blue-100 transition-all duration-200 hover:text-white"
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Help */}
-          <div className="min-w-0">
-            <p className="text-xs font-bold tracking-widest text-blue-300 uppercase">
-              Help
-            </p>
-            <ul className="mt-2 space-y-1">
-              {helpLinks.map(({ label, onClick }) => (
-                <li key={label}>
-                  <button
-                    onClick={onClick}
-                    className="text-sm text-blue-100 transition-all duration-200 hover:text-white"
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {COLUMNS.map((col) => (
+            <div key={col.title} className="lg:col-span-2">
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-light">{col.title}</p>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link to={l.to} className="text-white/65 hover:text-white transition">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           {/* Contact */}
-          <div className="min-w-0 sm:col-span-2 md:col-span-4 lg:col-span-2 lg:pl-8">
-            <p className="text-xs font-bold tracking-widest text-blue-300 uppercase mb-2">
-              Contact
-            </p>
-            <ul className="space-y-1">
-              <li className="min-w-0">
-                <a
-                  href="mailto:fahmululoom@gmail.com"
-                  className="flex items-center gap-3 text-sm text-blue-100 transition-all duration-200 hover:text-white min-w-0"
-                >
-                  <FaEnvelope className="flex-shrink-0" />
-                  <span className="break-all">fahmululoom@gmail.com</span>
+          <div className="sm:col-span-2 lg:col-span-4">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-gold-light">Get in touch</p>
+            <ul className="mt-4 space-y-3 text-white/65">
+              <li>
+                <a href="tel:+923009214180" className="flex items-center gap-3 hover:text-white transition">
+                  <FaPhone className="text-gold" /> +92 300 9214180
                 </a>
               </li>
               <li>
-                <button
-                  onClick={navigateToWhatsApp}
-                  className="flex items-center gap-3 text-sm text-blue-100 transition-all duration-200 hover:text-white"
-                >
-                  <FaPhone className="flex-shrink-0" />
-                  +92 300 9214180
-                </button>
+                <a href="tel:+923162331355" className="flex items-center gap-3 hover:text-white transition">
+                  <FaPhone className="text-gold" /> +92 316 2331355
+                </a>
               </li>
-              <li className="flex items-center gap-3 text-sm text-blue-100">
-                <FaLocationDot className="flex-shrink-0" />
-                Karachi, Pakistan
+              <li>
+                <a href="mailto:fahmululoom@gmail.com" className="flex items-center gap-3 hover:text-white transition break-all">
+                  <FaEnvelope className="text-gold shrink-0" /> fahmululoom@gmail.com
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <FaLocationDot className="text-gold" /> Karachi, Pakistan
               </li>
             </ul>
+            <Link to="/enroll" className="btn-gold mt-6 !py-2.5 text-sm">
+              Book a Free Trial Class
+            </Link>
           </div>
         </div>
 
-        <hr className="mt-4 mb-2 border-white/10" />
-
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-          <p className="text-xs sm:text-sm text-blue-300">
-            Copyright © {new Date().getFullYear()}, All Rights Reserved by
-            Fahm-Ul-Uloom
-          </p>
-          <button
-            onClick={ItTeam}
-            className="text-xs sm:text-sm text-blue-300 hover:text-white transition"
-          >
-            Developed By IT Department of Fahm-Ul-Uloom
-          </button>
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
+          <p>© {new Date().getFullYear()} Fahm-ul-Uloom. All rights reserved.</p>
+          <Link to="/it" className="hover:text-white transition">
+            Developed by the IT Department of Fahm-ul-Uloom
+          </Link>
         </div>
       </div>
     </footer>

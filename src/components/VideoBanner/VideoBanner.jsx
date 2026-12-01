@@ -1,39 +1,50 @@
-import React from 'react'
+import React from "react";
+import { FaArrowUp } from "react-icons/fa6";
 
 const VideoBanner = () => {
-    const scrollToTop = () => {
-        window.scrollTo({
-          top: 450,
-          behavior: "smooth",
-        })}
-  return (
-    <div className='bg-indigo-900'>
-        <div className='container py-8 md:py-16'>
-        <div className='space-y-4 flex justify-center items-center w-[100%] text-white'>
-                    <div className='w-full md:w-[70%] lg:w-[50%]'>
+  const toForm = () =>
+    document.getElementById("donate-form")?.scrollIntoView({ behavior: "smooth" });
 
-                    <h1 className='text-3xl md:text-4xl font-bold text-center'>Watch our video</h1>
-                    <div className='py-5'>
-                        <p className='font-semibold text-center'>:عن عبد الله بن مسعود رضي الله عنه قال</p>
-                        <p className='quranic-text text-center break-words'>"قال رسول الله صلى الله عليه وسلم: "ما نقص مال من صدقة، وما زاد الله عبداً بعفوٍ إلا عزًّا، وما تواضع أحدٌ لله إلا رفعه الله."</p>
-                        <p className='text-center'>ترجمہ:</p>
-                        <p className='leading-7 text-center'>حضرت عبد اللہ بن مسعود رضی اللہ عنہ سے روایت ہے کہ رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: "صدقے سے مال کبھی کم نہیں ہوتا، اور اللہ تعالیٰ کسی بندے کو معاف کرنے کی وجہ سے عزت سے بڑھاتا ہے، اور جو اللہ کے لیے عاجزی اختیار کرتا ہے، اللہ اس کو بلند کرتا ہے۔"</p>
-                    </div>
-                    <button onClick={scrollToTop} className="bg-blue-950 text-white font-semibold  hover:bg-blue-700 p-4 my-4 rounded-xl w-[100%] ">
-                            Donate
-                        </button>
-                    </div>
-                </div>
-            <div className='grid grid-cols-1 items-center gap-4 md:gap-8'>
-                {/* video section */}
-                <div>
-                <iframe  src="https://www.youtube.com/embed/0IIJDGE0mJA" title="Why Is Sadaqah So Important in Islam?" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen  className='aspect-video w-[100%]'></iframe>
-                </div>
-            </div>
+  return (
+    <section className="bg-cream py-20 md:py-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-3xl mx-auto">
+          <p className="eyebrow justify-center">Watch</p>
+          <h2 className="section-title mt-3">Why sadaqah matters</h2>
+          <p className="mt-6 text-sm font-semibold text-slate-500" dir="rtl">
+            عن عبد الله بن مسعود رضي الله عنه قال
+          </p>
+          <p className="mt-2 font-quran text-2xl md:text-3xl leading-[2] text-navy" dir="rtl">
+            قال رسول الله صلى الله عليه وسلم: ما نقص مال من صدقة، وما زاد الله عبداً بعفوٍ إلا عزًّا، وما تواضع أحدٌ لله إلا رفعه الله
+          </p>
+          <p className="mt-4 font-arabic text-lg leading-loose text-slate-700" dir="rtl">
+            حضرت عبد اللہ بن مسعود رضی اللہ عنہ سے روایت ہے کہ رسول اللہ صلی اللہ علیہ وسلم نے فرمایا: “صدقے سے مال
+            کبھی کم نہیں ہوتا، اور اللہ تعالیٰ کسی بندے کو معاف کرنے کی وجہ سے عزت سے بڑھاتا ہے، اور جو اللہ کے لیے عاجزی
+            اختیار کرتا ہے، اللہ اس کو بلند کرتا ہے۔”
+          </p>
         </div>
 
-    </div>
-  )
-}
+        <div className="mt-10 overflow-hidden rounded-2xl shadow-soft ring-1 ring-navy/10 bg-navy">
+          <iframe
+            src="https://www.youtube.com/embed/0IIJDGE0mJA"
+            title="Why Is Sadaqah So Important in Islam?"
+            frameBorder="0"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="aspect-video w-full"
+          ></iframe>
+        </div>
+
+        <div className="mt-10 text-center">
+          <button onClick={toForm} className="btn-gold !px-8 !py-4 text-base">
+            Donate Now <FaArrowUp />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default VideoBanner;

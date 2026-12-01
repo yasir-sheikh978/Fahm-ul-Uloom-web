@@ -43,9 +43,9 @@ export default function BankDetails() {
   };
 
   return (
-    <div id="bank-details" className="bg-gray-200 py-10 md:py-16 px-4 scroll-mt-24">
+    <div id="bank-details" className="bg-cream py-10 md:py-16 px-4 scroll-mt-24">
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-2">
+        <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight text-center text-navy mb-3">
           Donate via Easypaisa or Bank Transfer
         </h2>
         <p className="text-center text-gray-600 mb-8">

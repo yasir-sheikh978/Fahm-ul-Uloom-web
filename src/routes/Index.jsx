@@ -1,60 +1,52 @@
-import React,{useEffect, useState} from "react";
-import {useLocation } from 'react-router-dom';
+import React, { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
-import Navbar from "../compunentIndex/Navbar";
-import Nab from "../compunentIndex/nabs";
-import Slider from "../compunentIndex/Slider";
+import TopBar from "../compunentIndex/Navbar";
+import Header from "../compunentIndex/nabs";
 import Whatsapp from "../compunentIndex/Whatsapp";
 import Footer from "../compunentIndex/Footer";
-import Welcom from '../componentHome/Welcom'
-import Donate from '../componentHome/Donation'
-import CourseHome from '../componentHome/Quran'
-import Short from '../componentHome/short'
-import Long from '../componentHome/long'
-import Promotion from '../componentHome/Promotion'
-import ClassInvitePopup from '../componentHome/ClassInvitePopup'
-import NamaazCoursePopup from '../componentHome/NamaazCoursePopup'
-import IslamicBankingPopup from '../componentHome/IslamicBankingPopup'
-import OnlineClassesPopup from '../componentHome/OnlineClassesPopup'
-import 'flowbite';
+import CtaBand from "../compunentIndex/CtaBand";
+import Hero from "../componentHome/Hero";
+import Marquee from "../componentHome/Marquee";
+import CoursesShowcase from "../componentHome/CoursesShowcase";
+import HowItWorks from "../componentHome/HowItWorks";
+import WhyUs from "../componentHome/WhyUs";
+import Hadith from "../componentHome/long";
+import Donate from "../componentHome/Donation";
+import ClassInvitePopup from "../componentHome/ClassInvitePopup";
+import OnlineClassesPopup from "../componentHome/OnlineClassesPopup";
+// Other home popups (swap in when needed): NamaazCoursePopup, IslamicBankingPopup, Promotion
 
-function Index(){
-    const ScrollToTop = () => {
-        const location = useLocation();
-      
-        useEffect(() => {
-          window.scrollTo(0, 0);
-        //   AOS.init({
-        //     duration: 1000, // Animation duration in ms
-        //     easing: 'ease', // Easing function
-        //     once: true,     // Animation will only happen once
-        //   });  // Scrolls to the top of the page
-        }, [location]);  // This runs every time the route changes
-      
-        return null;
-      }; 
+function ScrollToTop() {
+  const location = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  return null;
+}
 
-    return( 
-       <div>
-        <ScrollToTop />
-        <ClassInvitePopup />
-        {/* <NamaazCoursePopup /> */}
-        {/* <IslamicBankingPopup /> */}
-        <OnlineClassesPopup />
-        {/* <Promotion /> */}
+function Index() {
+  return (
+    <div>
+      <ScrollToTop />
+      <ClassInvitePopup />
+      <OnlineClassesPopup />
 
-   
-           <Navbar />
-           <Nab />
-           <Whatsapp />
-            <Slider />
-            <Welcom />
-            <Donate />
-            <CourseHome />
-            <Short />
-            <Long />
-            <Footer />
-        </div>
-    )
+      <TopBar />
+      <Header />
+      <Whatsapp />
+      <main>
+        <Hero />
+        <Marquee />
+        <CoursesShowcase />
+        <HowItWorks />
+        <WhyUs />
+        <Hadith />
+        <Donate />
+        <CtaBand />
+      </main>
+      <Footer />
+    </div>
+  );
 }
 export default Index;

@@ -19,16 +19,16 @@ const HADEES = [
 
 export default function MuftiIntro() {
   return (
-    <div className="bg-gray-200 pt-10 md:pt-16 px-4">
+    <div className="bg-cream pt-10 md:pt-16 px-4">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-center text-2xl md:text-4xl font-serif text-blue-700">
-          Ask Mufti
-        </h1>
-        <p className="text-center text-gray-600 max-w-2xl mx-auto mt-2 mb-10">
-          Have a question about Islamic rulings, Fiqh or everyday matters?
-          Submit it below and our qualified Mufti will answer you, in the
-          light of the Quran and Sunnah.
-        </p>
+        <div className="text-center mb-10">
+          <p className="eyebrow justify-center">The Value of Knowledge</p>
+          <h2 className="section-title mt-3">Seek knowledge from those who know</h2>
+          <p className="section-lead max-w-2xl mx-auto">
+            Have a question about Islamic rulings, Fiqh or everyday matters? Submit it below
+            and our qualified Mufti will answer you, in the light of the Quran and Sunnah.
+          </p>
+        </div>
 
         {/* Hadees cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">

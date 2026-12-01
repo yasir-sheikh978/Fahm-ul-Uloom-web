@@ -37,7 +37,7 @@ export default function About() {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-gray-200">
+    <div className="bg-cream">
       {/* Hero */}
       <div
         className="relative flex items-center justify-center text-center px-4 py-24 md:py-36"
@@ -48,7 +48,7 @@ export default function About() {
         }}
       >
         <div>
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white drop-shadow-lg">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-medium tracking-tight text-white drop-shadow-lg">
             About Fahm-ul-Uloom
           </h1>
           <p className="text-blue-100 text-base md:text-xl mt-4 max-w-2xl mx-auto">
@@ -70,7 +70,7 @@ export default function About() {
             <span className="inline-block bg-blue-100 text-blue-950 text-xs md:text-sm font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-4">
               Who We Are
             </span>
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h2 className="section-title mb-4">
               Our Introduction
             </h2>
             <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-4">
@@ -98,7 +98,7 @@ export default function About() {
               <span className="inline-block bg-blue-100 text-blue-950 text-xs md:text-sm font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-4">
                 Our Purpose
               </span>
-              <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="section-title mb-4">
                 Our Mission
               </h2>
               <p className="text-gray-700 text-base md:text-lg leading-relaxed">
@@ -136,7 +136,7 @@ export default function About() {
 
       {/* CTA */}
       <section className="bg-blue-950 py-14 md:py-16 text-center px-4">
-        <h2 className="text-white text-2xl md:text-3xl font-bold mb-3">
+        <h2 className="text-white font-display text-3xl md:text-5xl font-medium mb-3">
           Begin Your Journey of Knowledge Today
         </h2>
         <p className="text-blue-200 max-w-xl mx-auto mb-6">

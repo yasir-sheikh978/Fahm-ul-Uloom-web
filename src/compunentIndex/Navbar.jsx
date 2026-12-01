@@ -1,116 +1,52 @@
-import React, { useEffect } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
+import { FaPhone, FaLock } from "react-icons/fa6";
 
-import "aos/dist/aos.css";
-import "../App.css";
-import logoOne from "../assets/logo/logoOne.png";
-import { useNavigate } from "react-router-dom";
-// import Typewriter from "typewriter-effect";
+const RESOURCES = [
+  { label: "Quran", href: "https://quran.com/1" },
+  { label: "Hadith", href: "https://sunnah.com/bukhari" },
+  { label: "Books", href: "https://www.dawateislami.net/bookslibrary/" },
+];
 
-
- 
-export default function Navbarr() {
-  const Navigate = useNavigate();
-
-  const fat = () => {
-    Navigate("/fatwa");
-  };
-
-  // const qur = ()=>{
-  //   Navigate('/quran')
-  //   Navigate('https://alqurankarim.net/')
-  //   onClick={qur}
-  // }
-
-  
-
+// Slim top bar shown above the main header on every page:
+// Bismillah, quick Islamic resources, phone and the admin link.
+export default function TopBar() {
   return (
-    <div  className="bg-gray-200">
-      <div className="bg-blue-950 z-10 text-white sm:text-2xl text-md items-center flex justify-center px-6 w-[100%] h-[60px] ">
-        <h1 className="text-2xl">
-           بِسْم
-          اللهِ الرَّحْمَنِ الرَّحِيم
-          {/* <Typewriter
-          options={{
-            strings: ['الْحَمْدُ لِلَّهِ رَبِّ  الْعَلَمِينَ وَالصَّلوةُ وَالسَّلَامُ عَلَى خَاتم النبين',  ' امَّا بَعْدُ فَأَعُوذُ بِاللَّهِ مِنَ الشَّيْطَنِ الرَّحِيمِ بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم'],
-            autoStart: true,
-            loop: true,
-            delay: 30, 
-          }}
-        /> */}
-        </h1>
-      </div>
-      <div className=" sm:flex w-[100%] sm:justify-between sm:items-center">
+    <div className="bg-navy text-white text-xs sm:text-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-4">
+        <nav className="hidden md:flex items-center gap-5 text-white/70">
+          {RESOURCES.map((r) => (
+            <a
+              key={r.label}
+              href={r.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gold-light transition"
+            >
+              {r.label}
+            </a>
+          ))}
+          <Link to="/fatwa" className="hover:text-gold-light transition">
+            Ask Mufti
+          </Link>
+        </nav>
 
-      <div className="w-[100%] h-fit flex justify-around items-center  sm:w-[25%]">
-        <button
-          data-aos="flip-left"
-     data-aos-easing="ease-out-cubic"
-     data-aos-duration="2000"
-          className="bg-blue-950 text-white hover:bg-blue-800 rounded-lg   my-2 p-2 font-semibold uppercase "
-        >
-          <a href="https://quran.com/1" target="blank">
-            quran
+        <p className="font-arabic text-base sm:text-lg text-gold-light leading-none mx-auto md:mx-0" dir="rtl">
+          بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+        </p>
+
+        <div className="hidden md:flex items-center gap-5 text-white/70">
+          <a href="tel:+923009214180" className="flex items-center gap-2 hover:text-gold-light transition">
+            <FaPhone className="text-[11px]" /> +92 300 9214180
           </a>
-        </button>
-        <button
-          data-aos="flip-left"
-     data-aos-easing="ease-out-cubic"
-     data-aos-duration="2000"
-          className="bg-blue-950 text-white hover:bg-blue-800 rounded-lg   my-2 p-2 font-semibold uppercase "
-        >
-          <a href="https://sunnah.com/bukhari" target="blank">
-            hadith
-          </a>
-        </button>
-        <button
-          data-aos="flip-left"
-     data-aos-easing="ease-out-cubic"
-     data-aos-duration="2000"
-          className="bg-blue-950 text-white hover:bg-blue-800  rounded-lg sm:rounded-r-3xl sm:rounded-l-none	 my-2 p-2 font-semibold uppercase sm:hidden"
-        >
-          <a href="https://www.dawateislami.net/bookslibrary/" target="blank">
-            books
-          </a>
-        </button>
-        <button
-          data-aos="flip-left"
-     data-aos-easing="ease-out-cubic"
-     data-aos-duration="2000"
-          onClick={fat}
-          className="bg-blue-950 text-white hover:bg-blue-800 w-28 rounded-lg sm:rounded-r-3xl sm:rounded-l-none my-2 p-2 font-semibold uppercase sm:hidden"
-        >
-          ask mufti
-        </button>
+          <Link
+            to="/meeting-management"
+            className="flex items-center gap-1.5 hover:text-gold-light transition"
+          >
+            <FaLock className="text-[10px]" /> Admin
+          </Link>
+        </div>
       </div>
-
-      <div data-aos="zoom-in" className="h-[18vw] w-[100%] sm:w-[50%] sm:h-[14vw] md:h-[10vw]  flex justify-center items-center">
-        <img src={logoOne} className="w-[80%]  h-[65%] sm:h-[60%]" alt="" />
-      </div>
-
-
-      <div className="sm:flex w-[25%] items-center justify-around hidden">
-      <button
-          data-aos="flip-left"
-     data-aos-easing="ease-out-cubic"
-     data-aos-duration="2000"
-          className="bg-blue-950 text-white hover:bg-blue-800  rounded-lg 	 my-2 p-2 font-semibold uppercase "
-        >
-          <a href="https://www.dawateislami.net/bookslibrary/" target="blank">
-            books
-          </a>
-        </button>
-        <button
-          data-aos="flip-left"
-     data-aos-easing="ease-out-cubic"
-     data-aos-duration="2000"
-          onClick={fat}
-          className="bg-blue-950 text-white hover:bg-blue-800 w-28 rounded-lg  my-2 p-2 font-semibold uppercase "
-        >
-          ask mufti
-        </button>
-      </div>
-      </div>
-
     </div>
   );
 }

@@ -44,6 +44,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import './index.css';
 import Loader from './loader'; // Path to the Loader component
 import { AuthProvider } from './context/AuthContext';
+import { MotionConfig } from "framer-motion";
 import ProtectedRoute from './components/Admin/ProtectedRoute';
 
 const Index = React.lazy(() => import("./routes/Index"));
@@ -85,7 +86,9 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <RouterProvider router={router} />
+      <MotionConfig reducedMotion="user">
+        <RouterProvider router={router} />
+      </MotionConfig>
     </AuthProvider>
   );
 }

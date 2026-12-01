@@ -11,6 +11,7 @@ import Navbar from "../compunentIndex/Navbar";
 import Nab from "../compunentIndex/nabs";
 import Whatsapp from "../compunentIndex/Whatsapp";
 import Footer from "../compunentIndex/Footer";
+import PageHero from "../compunentIndex/PageHero";
 import hashirPic from "../assets/logo/Hashir.png";
 import zainPic from "../assets/logo/zain.jpg";
 
@@ -87,15 +88,14 @@ export default function IT() {
       <Whatsapp />
       <Nab />
 
-      <div className="bg-gray-200 py-16 px-4">
+      <PageHero
+        eyebrow="Our Team"
+        title="Meet Our IT Team"
+        subtitle="The developers behind Fahm-ul-Uloom's website — building and maintaining the platform that powers our online education."
+        crumbs={[{ label: "IT Team" }]}
+      />
+      <div className="bg-cream py-16 px-4">
       <div className="max-w-5xl mx-auto">
-        <h1 className="text-center text-2xl md:text-4xl font-serif text-blue-700 mb-4">
-          Meet Our IT Team
-        </h1>
-        <p className="text-center text-gray-600 max-w-2xl mx-auto mb-12">
-          The developers behind Fahm-ul-Uloom's website — building and
-          maintaining the platform that powers our online education.
-        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {TEAM.map((member) => (

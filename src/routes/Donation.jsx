@@ -1,6 +1,6 @@
 import React,{useEffect} from "react";
 import {useLocation } from 'react-router-dom';
-import Bannersection from "../components/BannerSection/Bannersection";
+// import Bannersection from "../components/BannerSection/Bannersection"; // same content as the home page donation section
 // import Bannersection2 from "../components/BannerSection/Bannersection2";
 // import Blogsection from "../components/Blogs/Blogsection";
 import Hero from "../components/Hero/Hero";
@@ -42,7 +42,7 @@ export const App = () => {
       <BankDetails/>
       {/* <Overveiwcounter/> */}
       <OurVision/>
-      <Bannersection/>
+      {/* <Bannersection/> */}
       {/* <Bannersection2/> */}
       <VideoBanner/>
       {/* <Blogsection/> */}

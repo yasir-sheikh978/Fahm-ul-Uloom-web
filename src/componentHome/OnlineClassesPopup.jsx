@@ -91,7 +91,7 @@ function OnlineClassesPopup() {
             <p className="text-[#c9a54c] text-xs font-bold uppercase tracking-[0.2em]">
               Admissions Open
             </p>
-            <h2 className="mt-2 text-3xl font-extrabold text-white leading-tight">
+            <h2 className="mt-2 font-display text-4xl font-medium text-white leading-tight">
               Online Quran Classes
             </h2>
             <p className="mt-2 text-gray-300">

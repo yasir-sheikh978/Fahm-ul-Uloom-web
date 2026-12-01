@@ -49,7 +49,7 @@ const DonationForm = () => {
   };
 
   return (
-    <div className="w-[90vw] sm:w-[83vw] md:w-[40vw] max-w-md mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+    <div className="w-full max-w-md mx-auto bg-white text-slate-800 rounded-2xl shadow-2xl overflow-hidden">
       <div className="bg-blue-950 px-6 py-5">
         <h2 className="text-2xl font-bold text-white">Donate Now</h2>
         <p className="text-blue-200 text-sm mt-1">

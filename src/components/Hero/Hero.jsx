@@ -1,69 +1,45 @@
-import { easeInOut } from "framer-motion";
+import { FaBookOpen, FaHandHoldingHeart, FaPeopleGroup } from "react-icons/fa6";
 import DonationForm from "../Donation/Donation-Form";
-import Heroimage from "../Images/world-.jpg"
-import { motion } from "framer-motion";
 
-// ${Heroimage}
-// lg:items-start lg:text-left 
+const POINTS = [
+  { icon: FaBookOpen, text: "Quality Islamic education for underprivileged children" },
+  { icon: FaHandHoldingHeart, text: "Support qualified teachers and our growing institute" },
+  { icon: FaPeopleGroup, text: "Spread knowledge and transform communities" },
+];
 
-const bgstyle = {
-  backgroundImage: `linear-gradient(rgba(10, 15, 40, 0.75), rgba(10, 15, 40, 0.75)), url(${Heroimage})`,
-  backgroundSize: "cover",
-  backgroundPosition: "center",
-  backgroundRepeat: "no-repeat",
-  width: "100%"
-};
-const FadeUp = (delay) => {
-  return {
-    initial: {
-      opacity: 0,
-      y: 100,
-    },
-    animate: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        delay: delay,
-        ease: easeInOut,
-      },
-    },
-  };
-};
+// Donation page hero: message on the left, donation form on the right
 const Hero = () => {
   return (
-    <div style={bgstyle}>
-      <div className="min-h-[650px] md:min-h-[750px] pt-3 pb-10 md:pt-48">
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 text-amber-50">
-            {/* hero text section */}
-            <div className=" flex flex-col items-center text-center gap-5 lg-max-w-[450px]">
-              <motion.h1 variants={FadeUp(0.2)} initial="initial" animate="animate" className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white drop-shadow-lg">"We need your donation for spreading Islam"</motion.h1>
-              {/* <motion.p variants={FadeUp(0.4)} initial="initial" animate="animate">
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ad atque quas accusantium tenetur ut nostrum, autem dignissimos aut amet nemo explicabo beatae exercitationem. Inventore.
-              </motion.p> */}
-              {/* <div className="space-x-4">
-                <motion.button variants={FadeUp(0.6)} initial="initial" animate="animate" className="btn-outline bg-indigo-900">
-                  Get started
-                </motion.button>
-                <motion.button variants={FadeUp(0.8)} initial="initial" animate="animate" className="btn-outline">
-                  login
-                </motion.button>
-              </div> */}
-            </div>
-            {/* form section */}
-            <div>
-              <motion.div initial={{ opacity: 0, x: 100 }} animate={{ opacity: 1, x: 0 }} transition={{ type: "spring", stiffness: 100 }} className=" flex items-center justify-center ">
-                <DonationForm />
-              </motion.div>
-            </div>
-
-
-          </div>
+    <section className="relative overflow-hidden bg-navy text-white">
+      <div className="absolute inset-0 pattern-stars opacity-70" aria-hidden="true" />
+      <div className="absolute -left-32 -bottom-40 h-96 w-96 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p className="eyebrow !text-gold-light">Support Our Mission</p>
+          <h1 className="mt-3 text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+            Your donation spreads the light of knowledge
+          </h1>
+          <p className="mt-5 text-lg text-white/75 leading-relaxed max-w-xl">
+            Every contribution helps a student learn the Quran and the teachings of Islam. Tell us
+            about your donation, then transfer via Easypaisa or bank — details are just below.
+          </p>
+          <ul className="mt-8 space-y-4">
+            {POINTS.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold-light">
+                  <Icon />
+                </span>
+                <span className="text-white/85 font-medium">{text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div id="donate-form" className="scroll-mt-28">
+          <DonationForm />
         </div>
       </div>
-    </div>
-  )
-}
+    </section>
+  );
+};
 
 export default Hero;

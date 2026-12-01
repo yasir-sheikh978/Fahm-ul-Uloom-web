@@ -124,7 +124,7 @@ export default function EnrollmentForm() {
       <div className="min-h-[70vh] flex items-center justify-center bg-[#f7f3ea] px-4 py-16">
         <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full p-8 text-center border-t-4 border-[#c9a54c]">
           <FaCheckCircle className="mx-auto text-green-600 text-6xl" />
-          <h2 className="mt-4 text-2xl font-bold text-[#0f1f45]">JazakAllah, {submitted.fullName}!</h2>
+          <h2 className="mt-4 font-display text-3xl font-medium text-[#0f1f45]">JazakAllah, {submitted.fullName}!</h2>
           <p className="mt-2 text-gray-600">
             Your enrollment for <strong>{submitted.course}</strong> has been received. Our team
             will contact you on WhatsApp soon
@@ -153,7 +153,7 @@ export default function EnrollmentForm() {
           <p className="text-[#c9a54c] text-xs font-bold uppercase tracking-[0.2em]">
             Fahmul Uloom Academy
           </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold text-white">
+          <h1 className="mt-2 font-display text-3xl sm:text-4xl font-medium text-white">
             Online Quran Classes — Enrollment
           </h1>
           <p className="mt-2 text-gray-300 text-sm">

@@ -82,9 +82,9 @@ export default function Fees() {
   };
 
   return (
-    <div className="bg-gray-200">
+    <div className="bg-cream">
       <div className="px-4 md:px-8 lg:px-16 py-4">
-        <h1 className="w-[100%] text-center text-2xl md:text-4xl font-serif text-blue-700 pt-6">
+        <h1 className="w-[100%] text-center section-title pt-6">
           Why Choose Our Academy
         </h1>
 
@@ -94,7 +94,7 @@ export default function Fees() {
           skills.
         </p>
 
-        <h2 className="py-6 md:py-10 text-center font-serif w-[100%] text-2xl md:text-4xl text-blue-700">
+        <h2 className="py-6 md:py-10 text-center w-[100%] font-display text-2xl md:text-3xl font-medium text-navy">
           Some Features of Our Academy
         </h2>
 
@@ -115,12 +115,12 @@ export default function Fees() {
         </div>
       </div>
 
-      <h2 className="py-12 text-center font-serif w-[100%] text-4xl text-blue-700">
+      <h2 className="py-12 text-center w-[100%] section-title">
         Fee Structure
       </h2>
 
       <div className="overflow-x-auto mx-2 md:mx-8 rounded-2xl shadow-xl border border-gray-200">
-        <table className="w-full min-w-[560px] font-serif border-collapse">
+        <table className="w-full min-w-[560px] border-collapse">
           <thead>
             <tr className="bg-blue-950 text-white">
               <th className="p-4 md:p-5 text-left text-sm sm:text-base md:text-xl font-bold tracking-wide">
@@ -165,7 +165,7 @@ export default function Fees() {
           </tbody>
         </table>
       </div>
-      <p className="max-w-2xl mx-auto text-center text-blue-950 font-serif italic text-lg md:text-2xl leading-relaxed py-16 px-4">
+      <p className="max-w-2xl mx-auto text-center text-navy italic text-lg md:text-2xl leading-relaxed py-16 px-4">
         “Join us to benefit from a community of learners dedicated to
         personal and spiritual growth through education.”
       </p>

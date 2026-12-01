@@ -1,61 +1,54 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa6";
-import bgImg from "../assets/home/bg.jpg";
-import '../App.css'
+import { Reveal, Star } from "../compunentIndex/motion";
 
+// Hadith on teaching children + call to the Alim (long) course
 const LongCourse = () => {
-    const navigate = useNavigate();
+  return (
+    <section className="paper relative overflow-hidden py-24 md:py-36 px-5 sm:px-6">
+      <Star
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[46rem] h-[46rem] text-gold/15 animate-spin-slower"
+        strokeWidth={0.35}
+      />
+      <div className="relative max-w-4xl mx-auto text-center">
+        <Reveal>
+          <p className="eyebrow justify-center">A Hadith on Knowledge</p>
+          <p className="mt-6 text-sm font-semibold text-slate-500" dir="rtl">
+            عن أبي هريرة رضي الله عنه قال رسول الله ﷺ
+          </p>
+        </Reveal>
 
-    const doo = () => {
-        navigate('/coursetwo#long-courses');
-    };
+        <Reveal delay={0.1}>
+          <p className="mt-5 font-quran text-3xl md:text-[2.6rem] leading-[2.1] text-navy" dir="rtl">
+            إِنَّ مِنْ أَبَرِّ صَدَقَاتِ الْمَرْءِ عَلَيْهِ أَنْ يُعَلِّمَ وَلَدَهُ وَيُدَّرِبَهُ عَلَى الْمَعَارِفِ وَيُفِيضَ عَلَيْهِ مِنْ أَنْوَاعِ الْعِلْمِ
+          </p>
+        </Reveal>
 
-    return (
-        <div
-            className="w-full py-14 md:py-20 px-4"
-            style={{
-                backgroundImage: `linear-gradient(rgba(10, 15, 40, 0.8), rgba(10, 15, 40, 0.85)), url(${bgImg})`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundAttachment: "fixed",
-            }}
-        >
-            <div className="max-w-2xl mx-auto bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 md:p-10 text-center text-white">
-                <span className="inline-block bg-white/10 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-4">
-                    Hadith
-                </span>
+        <Reveal delay={0.2}>
+          <p className="mt-8 font-display italic text-2xl md:text-3xl leading-snug text-navy/85 max-w-3xl mx-auto">
+            “The best charity a person can give is to teach their child knowledge, nurture them
+            with understanding, and bless them with different branches of learning.”
+          </p>
+        </Reveal>
 
-                <div data-aos="fade-down" className="space-y-3">
-                    <p className="font-semibold">
-                        :عن أبي هريرة رضي الله عنه قال رسول الله ﷺ
-                    </p>
-                    <p className="quranic-text break-words">
-                        إِنَّ مِنْ أَبَرِّ صَدَقَاتِ الْمَرْءِ عَلَيْهِ أَنْ يُعَلِّمَ وَلَدَهُ وَيُدَّرِبَهُ عَلَى الْمَعَارِفِ وَيُفِيضَ عَلَيْهِ مِنْ أَنْوَاعِ الْعِلْمِ
-                    </p>
-                    <p className="font-semibold">: رسول اللہ  ﷺ  نے فرمایا</p>
-                    <p>انسان پر سب سے بہترین صدقہ یہ ہے کہ وہ اپنے بچے کو علم سکھائے، اور اسے معارف کی تربیت دے، اور اسے علم کی مختلف قسموں سے نوازے</p>
-                    <p className="font-semibold">Muhammad ﷺ Said</p>
-                    <p className="text-blue-100">
-                        The best charity a person can give is to teach their child
-                        knowledge, nurture them with understanding, and bless them
-                        with different branches of learning.
-                    </p>
-                </div>
+        <Reveal delay={0.3}>
+          <p className="mt-8 font-arabic text-lg md:text-xl leading-loose text-slate-600 max-w-3xl mx-auto" dir="rtl">
+            رسول اللہ ﷺ نے فرمایا: انسان پر سب سے بہترین صدقہ یہ ہے کہ وہ اپنے بچے کو علم سکھائے، اور اسے معارف
+            کی تربیت دے، اور اسے علم کی مختلف قسموں سے نوازے
+          </p>
+        </Reveal>
 
-                <p data-aos="zoom-in" className="text-xl md:text-2xl font-bold mt-6 mb-2">
-                    Make your children scholars (Alim)
-                </p>
-
-                <button
-                    onClick={doo}
-                    className="group inline-flex items-center justify-center gap-2 bg-white text-blue-950 mt-4 px-8 py-3 rounded-xl font-semibold hover:bg-blue-50 transition duration-300 w-full sm:w-auto"
-                >
-                    Join Now
-                    <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
-            </div>
-        </div>
-    );
+        <Reveal delay={0.4}>
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <p className="font-display text-xl text-navy">Make your children scholars (Alim)</p>
+            <Link to="/coursetwo#long-courses" className="btn-navy">
+              Explore the Alim Course <FaArrowRight />
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 };
 
 export default LongCourse;

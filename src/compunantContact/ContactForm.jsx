@@ -29,13 +29,13 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="bg-gray-200 py-12 md:py-16 px-4">
+    <div className="bg-cream py-12 md:py-16 px-4">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
         {/* Left column: intro + form */}
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Contact Us
-          </h1>
+          <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-navy mb-4">
+            Send us a message
+          </h2>
           <p className="text-gray-600 mb-8">
             Have a question about our courses, admissions, or fees? Fill in
             your details below and our team will get back to you as soon as
