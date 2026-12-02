@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa6";
 import heroImg from "../assets/home/online.jpg";
 import { WordsUp, Star } from "../compunentIndex/motion";
+import { useLang } from "../i18n/LanguageContext";
 
 const EASE = [0.22, 1, 0.36, 1];
 const fadeUp = (delay) => ({
@@ -12,12 +13,22 @@ const fadeUp = (delay) => ({
   transition: { duration: 0.9, delay, ease: EASE },
 });
 
+// Heading lines; the third one is the gold italic accent
+const LINES = {
+  en: ["Learn the Quran", "from home,", "with teachers", "who care."],
+  ur: ["گھر بیٹھے", "قرآن سیکھیں،", "مخلص اساتذہ", "کے ساتھ۔"],
+};
+
 export default function Hero() {
+  const { t, root, lang, isUr } = useLang();
+  const lines = LINES[lang];
+
   return (
-    <section className="paper relative overflow-hidden">
+    <section {...root} className="paper relative overflow-hidden">
       {/* Huge faint "Iqra" calligraphy behind the text */}
       <motion.p
         aria-hidden="true"
+        lang="ar"
         dir="rtl"
         className="pointer-events-none select-none absolute -top-10 -left-6 md:left-4 font-quran text-[11rem] md:text-[17rem] leading-none text-gold/[0.12]"
         initial={{ opacity: 0, scale: 0.9 }}
@@ -31,37 +42,44 @@ export default function Hero() {
         {/* Copy */}
         <div className="lg:col-span-7">
           <motion.p {...fadeUp(0.1)} className="eyebrow">
-            Online Quran Academy · Admissions Open
+            {t({ en: "Online Quran Academy · Admissions Open", ur: "آن لائن قرآن اکیڈمی · داخلے جاری ہیں" })}
           </motion.p>
 
-          <h1 className="mt-6 font-display text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[5.2rem] font-medium tracking-tight text-navy">
-            <WordsUp text="Learn the Quran" delay={0.15} />
+          <h1
+            key={lang}
+            className={`mt-6 font-display font-medium tracking-tight text-navy ${
+              isUr
+                ? "text-[2.4rem] sm:text-5xl lg:text-[3.9rem]"
+                : "text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[5.2rem]"
+            }`}
+          >
+            <WordsUp text={lines[0]} delay={0.15} />
             <br />
-            <WordsUp text="from home," delay={0.35} />
+            <WordsUp text={lines[1]} delay={0.35} />
             <br />
-            <WordsUp text="with teachers" delay={0.55} className="italic font-normal text-gold-dark" />
+            <WordsUp text={lines[2]} delay={0.55} className="italic font-normal text-gold-dark" />
             <br />
-            <WordsUp text="who care." delay={0.75} />
+            <WordsUp text={lines[3]} delay={0.75} />
           </h1>
 
           <motion.p {...fadeUp(1.0)} className="mt-8 text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl">
-            Live one-on-one classes for children and adults — from the first letters of the
-            Qaida to Tafseer, Namaz and the complete Alim course.
+            {t({
+              en: "Live one-on-one classes for children and adults — from the first letters of the Qaida to Tafseer, Namaz and the complete Alim course.",
+              ur: "بچوں اور بڑوں کے لیے براہِ راست ون آن ون کلاسز — قاعدے کے پہلے حروف سے لے کر تفسیر، نماز اور مکمل عالم کورس تک۔",
+            })}
           </motion.p>
 
           <motion.div {...fadeUp(1.15)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link to="/enroll" className="btn-gold !px-8 !py-4 text-base">
-              Book a free trial class <FaArrowRight />
+              {t({ en: "Book a free trial class", ur: "مفت آزمائشی کلاس بُک کریں" })}{" "}
+              <FaArrowRight className="rtl:-scale-x-100" />
             </Link>
-            <Link
-              to="/courseone"
-              className="group inline-flex items-center gap-2 font-semibold text-navy"
-            >
+            <Link to="/courseone" className="group inline-flex items-center gap-2 font-semibold text-navy">
               <span className="relative">
-                Explore courses
-                <span className="absolute left-0 -bottom-1 h-px w-full origin-left scale-x-100 bg-navy transition-transform duration-500 group-hover:scale-x-0" />
+                {t({ en: "Explore courses", ur: "کورسز دیکھیں" })}
+                <span className="absolute left-0 -bottom-1 h-px w-full origin-left rtl:origin-right scale-x-100 bg-navy transition-transform duration-500 group-hover:scale-x-0" />
               </span>
-              <FaArrowRight className="text-sm transition-transform group-hover:translate-x-1" />
+              <FaArrowRight className="text-sm transition-transform rtl:-scale-x-100 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
             </Link>
           </motion.div>
 
@@ -69,11 +87,11 @@ export default function Hero() {
             {...fadeUp(1.3)}
             className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600"
           >
-            <li>One-on-one classes</li>
+            <li>{t({ en: "One-on-one classes", ur: "ون آن ون کلاسز" })}</li>
             <li className="text-gold" aria-hidden="true">✦</li>
-            <li>Male &amp; female teachers</li>
+            <li>{t({ en: "Male & female teachers", ur: "مرد و خواتین اساتذہ" })}</li>
             <li className="text-gold" aria-hidden="true">✦</li>
-            <li>Flexible timings</li>
+            <li>{t({ en: "Flexible timings", ur: "اوقات میں سہولت" })}</li>
           </motion.ul>
         </div>
 
@@ -117,7 +135,9 @@ export default function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-60" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500" />
               </span>
-              <span className="text-sm font-semibold text-navy">Live class on Google Meet</span>
+              <span className="text-sm font-semibold text-navy">
+                {t({ en: "Live class on Google Meet", ur: "گوگل میٹ پر براہِ راست کلاس" })}
+              </span>
             </div>
           </motion.div>
 
@@ -128,8 +148,8 @@ export default function Hero() {
             className="absolute bottom-10 -right-4 sm:-right-10"
           >
             <div className="animate-bob [animation-delay:1.5s] rounded-2xl bg-navy text-white px-5 py-4 shadow-soft">
-              <p className="font-display text-2xl leading-none text-gold-light">Free</p>
-              <p className="mt-1 text-xs text-white/70">first trial class</p>
+              <p className="font-display text-2xl leading-none text-gold-light">{t({ en: "Free", ur: "مفت" })}</p>
+              <p className="mt-1 text-xs text-white/70">{t({ en: "first trial class", ur: "پہلی آزمائشی کلاس" })}</p>
             </div>
           </motion.div>
         </div>

@@ -50,6 +50,7 @@ module.exports = {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
         display: ['"Fraunces"', "Georgia", "serif"],
+        urdu: ['"Noto Nastaliq Urdu"', '"Amiri"', "serif"],
         arabic: ['"Amiri"', "serif"],
         quran: ['"Amiri Quran"', '"Amiri"', "serif"],
       },

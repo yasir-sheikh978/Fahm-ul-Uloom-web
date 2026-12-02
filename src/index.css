@@ -87,6 +87,54 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* ───────── Urdu (translated sections carry lang="ur" dir="rtl") ───────── */
+:lang(ur),
+:lang(ur) .font-sans,
+:lang(ur) .font-display {
+  font-family: "Noto Nastaliq Urdu", "Amiri", serif !important;
+}
+/* Quranic Arabic and Amiri text keep their own fonts */
+:lang(ur) .font-quran {
+  font-family: "Amiri Quran", "Amiri", serif !important;
+}
+:lang(ur) .font-arabic {
+  font-family: "Amiri", serif !important;
+}
+/* Nastaliq has tall ascenders/descenders — give lines room and drop Latin-only styling */
+:lang(ur) p,
+:lang(ur) li,
+:lang(ur) label,
+:lang(ur) span,
+:lang(ur) a,
+:lang(ur) button {
+  line-height: 2.1 !important;
+}
+:lang(ur) h1,
+:lang(ur) h2,
+:lang(ur) h3,
+:lang(ur) .section-title {
+  line-height: 1.85 !important;
+}
+:lang(ur) em,
+:lang(ur) .italic {
+  font-style: normal !important;
+}
+:lang(ur) .uppercase {
+  text-transform: none !important;
+}
+:lang(ur) [class*="tracking-"] {
+  letter-spacing: 0 !important;
+}
+/* Word-reveal masks need extra room for Nastaliq */
+:lang(ur) .words-mask {
+  padding-top: 0.7em;
+  margin-top: -0.7em;
+  padding-bottom: 0.5em;
+  margin-bottom: -0.5em;
+  /* Nastaliq letters also overhang sideways (e.g. the stroke of گ) */
+  padding-inline: 0.35em;
+  margin-inline: -0.35em;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -9,21 +9,28 @@ import MuftiIntro from "../compunentFatwa/MuftiIntro";
 import Whatsapp from "../compunentIndex/Whatsapp";
 
 import "flowbite";
-function CourseOne() {
+
+function Fatwa() {
   return (
     <div>
       <Navbar />
-        <Whatsapp />
+      <Whatsapp />
       <Nab />
-      <PageHero eyebrow="Darul Ifta" title="Ask a Mufti" subtitle="Send your question about worship, family, business or daily life, and receive an answer in the light of the Quran and Sunnah." crumbs={[{label:"Ask Mufti"}]} />
-
+      <PageHero
+        translated
+        eyebrow={{ en: "Darul Ifta", ur: "دارالافتاء" }}
+        title={{ en: "Ask a Mufti", ur: "مفتی صاحب سے پوچھیں" }}
+        subtitle={{
+          en: "Send your question about worship, family, business or daily life, and receive an answer in the light of the Quran and Sunnah.",
+          ur: "عبادات، گھریلو معاملات، کاروبار یا روزمرہ زندگی سے متعلق اپنا سوال بھیجیں، اور قرآن و سنت کی روشنی میں جواب حاصل کریں۔",
+        }}
+        crumbs={[{ label: { en: "Ask Mufti", ur: "دارالافتاء" } }]}
+      />
       <MuftiIntro />
       <Form />
-
       <CtaBand />
-
       <Footer />
     </div>
   );
 }
-export default CourseOne;
+export default Fatwa;

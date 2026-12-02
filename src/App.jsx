@@ -45,6 +45,7 @@ import './index.css';
 import Loader from './loader'; // Path to the Loader component
 import { AuthProvider } from './context/AuthContext';
 import { MotionConfig } from "framer-motion";
+import { LanguageProvider } from "./i18n/LanguageContext";
 import ProtectedRoute from './components/Admin/ProtectedRoute';
 
 const Index = React.lazy(() => import("./routes/Index"));
@@ -87,7 +88,9 @@ export default function App() {
   return (
     <AuthProvider>
       <MotionConfig reducedMotion="user">
-        <RouterProvider router={router} />
+        <LanguageProvider>
+          <RouterProvider router={router} />
+        </LanguageProvider>
       </MotionConfig>
     </AuthProvider>
   );

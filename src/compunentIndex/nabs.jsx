@@ -2,33 +2,50 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { FaBars, FaXmark, FaChevronDown, FaHeart } from "react-icons/fa6";
 import logo from "../assets/logo/logoOne.png";
+import { useLang } from "../i18n/LanguageContext";
 
 const NAV = [
-  { label: "Home", to: "/" },
-  { label: "About", to: "/about" },
+  { label: { en: "Home", ur: "ہوم" }, to: "/" },
+  { label: { en: "About", ur: "ہمارے بارے میں" }, to: "/about" },
   {
-    label: "Courses",
+    label: { en: "Courses", ur: "کورسز" },
     children: [
-      { label: "Short Courses", to: "/courseone", note: "Qaida, Nazra, Tajweed, Namaz & more" },
-      { label: "Long Courses", to: "/coursetwo", note: "Dars-e-Nizami & Alim Diploma" },
+      {
+        label: { en: "Short Courses", ur: "مختصر کورسز" },
+        to: "/courseone",
+        note: { en: "Qaida, Nazra, Tajweed, Namaz & more", ur: "قاعدہ، ناظرہ، تجوید، نماز اور مزید" },
+      },
+      {
+        label: { en: "Long Courses", ur: "طویل کورسز" },
+        to: "/coursetwo",
+        note: { en: "Dars-e-Nizami & Alim Diploma", ur: "درسِ نظامی اور عالم ڈپلومہ" },
+      },
     ],
   },
-  { label: "Ask Mufti", to: "/fatwa" },
+  { label: { en: "Ask Mufti", ur: "مفتی سے پوچھیں" }, to: "/fatwa" },
   {
-    label: "Our Team",
+    label: { en: "Our Team", ur: "ہماری ٹیم" },
     children: [
-      { label: "Our Teachers", to: "/teachers", note: "Ulama & Quran teachers" },
-      { label: "IT Team", to: "/it", note: "The people behind the website" },
+      {
+        label: { en: "Our Teachers", ur: "ہمارے اساتذہ" },
+        to: "/teachers",
+        note: { en: "Ulama & Quran teachers", ur: "علمائے کرام اور قرآن کے اساتذہ" },
+      },
+      {
+        label: { en: "IT Team", ur: "آئی ٹی ٹیم" },
+        to: "/it",
+        note: { en: "The people behind the website", ur: "ویب سائٹ بنانے والی ٹیم" },
+      },
     ],
   },
-  { label: "Contact", to: "/contact" },
+  { label: { en: "Contact", ur: "رابطہ" }, to: "/contact" },
 ];
 
-// Underline grows from the left on hover / stays for the active page
+// Underline grows from the start edge on hover / stays for the active page
 const linkBase =
-  "relative px-3 py-2 text-[15px] font-semibold transition-colors hover:text-navy after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100";
+  "relative px-3 py-2 text-[15px] font-semibold transition-colors hover:text-navy after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-gold after:origin-left rtl:after:origin-right after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100";
 
-function Dropdown({ item }) {
+function Dropdown({ item, t }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const location = useLocation();
@@ -52,7 +69,7 @@ function Dropdown({ item }) {
         aria-expanded={open}
         className={`${linkBase} inline-flex items-center gap-1.5 ${active ? "text-navy" : "text-slate-600"}`}
       >
-        {item.label}
+        {t(item.label)}
         <FaChevronDown className={`text-[10px] transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
@@ -65,8 +82,8 @@ function Dropdown({ item }) {
                 onClick={() => setOpen(false)}
                 className="block rounded-xl px-4 py-3 hover:bg-cream transition"
               >
-                <span className="block font-semibold text-navy">{c.label}</span>
-                <span className="block text-sm text-slate-500">{c.note}</span>
+                <span className="block font-semibold text-navy">{t(c.label)}</span>
+                <span className="block text-sm text-slate-500">{t(c.note)}</span>
               </Link>
             ))}
           </div>
@@ -81,6 +98,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { t, root } = useLang();
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
@@ -93,6 +111,7 @@ export default function Header() {
 
   return (
     <header
+      {...root}
       className={`sticky top-0 z-40 bg-white/90 backdrop-blur-md transition-shadow ${
         scrolled ? "shadow-soft" : "border-b border-navy/5"
       }`}
@@ -106,7 +125,7 @@ export default function Header() {
         <nav className="hidden lg:flex items-center gap-1">
           {NAV.map((item) =>
             item.children ? (
-              <Dropdown key={item.label} item={item} />
+              <Dropdown key={item.label.en} item={item} t={t} />
             ) : (
               <NavLink
                 key={item.to}
@@ -116,7 +135,7 @@ export default function Header() {
                   `${linkBase} ${isActive ? "text-navy after:scale-x-100" : "text-slate-600"}`
                 }
               >
-                {item.label}
+                {t(item.label)}
               </NavLink>
             )
           )}
@@ -124,14 +143,15 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <Link to="/donation" className="hidden sm:inline-flex btn-outline !px-4 !py-2.5 text-sm">
-            <FaHeart className="text-gold-dark" /> Donate
+            <FaHeart className="text-gold-dark" /> {t({ en: "Donate", ur: "عطیہ دیں" })}
           </Link>
           <Link to="/enroll" className="btn-gold !px-4 sm:!px-5 !py-2 sm:!py-2.5 text-sm whitespace-nowrap">
-            <span>Free Trial<span className="hidden sm:inline"> Class</span></span>
+            <span className="sm:hidden">{t({ en: "Free Trial", ur: "مفت کلاس" })}</span>
+            <span className="hidden sm:inline">{t({ en: "Free Trial Class", ur: "مفت آزمائشی کلاس" })}</span>
           </Link>
           <button
             onClick={() => setMenuOpen((o) => !o)}
-            className="lg:hidden w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-lg text-navy hover:bg-navy/5"
+            className="lg:hidden w-10 h-10 -me-2 inline-flex items-center justify-center rounded-lg text-navy hover:bg-navy/5"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
           >
@@ -146,9 +166,9 @@ export default function Header() {
           <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col">
             {NAV.map((item) =>
               item.children ? (
-                <div key={item.label} className="py-2">
+                <div key={item.label.en} className="py-2">
                   <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-slate-400">
-                    {item.label}
+                    {t(item.label)}
                   </p>
                   {item.children.map((c) => (
                     <NavLink
@@ -158,7 +178,7 @@ export default function Header() {
                         `block px-3 py-2.5 rounded-lg font-semibold ${isActive ? "bg-cream text-navy" : "text-slate-700"}`
                       }
                     >
-                      {c.label}
+                      {t(c.label)}
                     </NavLink>
                   ))}
                 </div>
@@ -171,16 +191,16 @@ export default function Header() {
                     `block px-3 py-2.5 rounded-lg font-semibold ${isActive ? "bg-cream text-navy" : "text-slate-700"}`
                   }
                 >
-                  {item.label}
+                  {t(item.label)}
                 </NavLink>
               )
             )}
             <div className="grid grid-cols-2 gap-2 pt-3 mt-2 border-t border-navy/5">
               <Link to="/donation" className="btn-outline !py-2.5 text-sm">
-                <FaHeart className="text-gold-dark" /> Donate
+                <FaHeart className="text-gold-dark" /> {t({ en: "Donate", ur: "عطیہ دیں" })}
               </Link>
               <Link to="/meeting-management" className="btn-outline !py-2.5 text-sm">
-                Admin
+                {t({ en: "Admin", ur: "ایڈمن" })}
               </Link>
             </div>
           </div>

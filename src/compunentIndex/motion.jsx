@@ -25,7 +25,7 @@ export function WordsUp({ text, className = "", delay = 0, stagger = 0.07 }) {
   return (
     <span className={className} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} aria-hidden="true" className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
+        <span key={i} aria-hidden="true" className="words-mask inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
           <motion.span
             className="inline-block"
             initial={{ y: "110%" }}
